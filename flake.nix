@@ -23,6 +23,10 @@
         inputs.home-manager.flakeModules.home-manager
       ];
 
+      flake.modules.generic.nvim = { pkgs, ... }: {
+        environment.systemPackages = with pkgs; [ tree-sitter ];
+      };
+
       flake.homeModules.nvim = { pkgs, lib, ... }: {
         programs.neovim = {
           enable = true;
