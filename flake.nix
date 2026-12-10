@@ -31,14 +31,16 @@
           withRuby = false;
           withPython3 = false;
         };
-
-        xdg.configFile."nvim".source = builtins.filterSource (
-          path: type:
-          let
-            relativePath = lib.removePrefix "${toString ./.}/" (toString path);
-          in
-          relativePath != "lazy-lock.json"
-        ) ./.;
+        xdg.configFile."nvim" = {
+          source = builtins.filterSource (
+            path: type:
+            let
+              relativePath = lib.removePrefix "${toString ./.}/" (toString path);
+            in
+            relativePath != "lazy-lock.json"
+          ) ./.;
+          recursive = true;
+        };
 
         xdg.desktopEntries = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           nvim = {
