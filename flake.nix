@@ -42,10 +42,10 @@
               relativePath = lib.removePrefix "${toString ./.}/" (toString path);
             in
             !builtins.elem relativePath [
-              ./devenv.lock
-              ./devenv.nix
-              ./devenv.yaml
-              ./lazy-lock.json
+              "devenv.lock"
+              "devenv.nix"
+              "devenv.yaml"
+              "lazy-lock.json"
             ]
           ) ./.;
           recursive = true;
