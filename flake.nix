@@ -41,7 +41,7 @@
             let
               relativePath = lib.removePrefix "${toString ./.}/" (toString path);
             in
-            !builtins.elem "relativePath" [
+            !builtins.elem relativePath [
               ./devenv.lock
               ./devenv.nix
               ./devenv.yaml
