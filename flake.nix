@@ -41,7 +41,12 @@
             let
               relativePath = lib.removePrefix "${toString ./.}/" (toString path);
             in
-            relativePath != "lazy-lock.json"
+            !builtins.elem "relativePath" [
+              ./devenv.lock
+              ./devenv.nix
+              ./devenv.yaml
+              ./lazy-lock.json
+            ]
           ) ./.;
           recursive = true;
         };
